@@ -655,9 +655,10 @@
         <div class="contact-detail"><strong>Adresse</strong>8 avenue Louis Luc, 94600 Choisy-le-Roi</div>
       </div>
       <!-- TODO : action="https://formspree.io/f/VOTRE_ID" une fois le compte Formspree créé -->
-      <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
-        <p style="display:none"><label>Ne pas remplir : <input name="bot-field"></label></p>
+      <form class="contact-form" id="contactForm" method="POST" action="https://formsubmit.co/oumy.fall096@gmail.com">
+        <input type="hidden" name="_subject" value="Nouveau message depuis le site Tèmtéman">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <label for="prenom">Votre prénom</label>
         <input type="text" id="prenom" name="prenom" placeholder="Votre prénom">
         <label for="email">Votre adresse e-mail *</label>
@@ -700,8 +701,8 @@
     <details class="legal" style="margin-top:14px;">
       <summary style="cursor:pointer;">Mentions légales</summary>
       <p style="margin-top:10px; max-width:70ch;"><strong>Éditeur du site :</strong> association Tèmtéman – Le Colibri, 8 avenue Louis Luc, 94600 Choisy-le-Roi. RNA W941021013, SIRET 10231245100010. Directrice de la publication : Oumy Fall, présidente. Contact : Oumy.fall096@gmail.com, 06 29 74 24 12.</p>
-      <p style="margin-top:8px; max-width:70ch;"><strong>Hébergement :</strong> Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>
-      <p style="margin-top:8px; max-width:70ch;"><strong>Données personnelles :</strong> les informations saisies dans le formulaire de contact (prénom, adresse e-mail, message) sont utilisées uniquement pour répondre à votre demande et ne sont ni revendues ni utilisées à d'autres fins. Pour exercer vos droits d'accès, de rectification ou de suppression, écrivez à l'adresse de contact ci-dessus.</p>
+      <p style="margin-top:8px; max-width:70ch;"><strong>Hébergement :</strong> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+      <p style="margin-top:8px; max-width:70ch;"><strong>Données personnelles :</strong> les informations saisies dans le formulaire de contact (prénom, adresse e-mail, message) sont utilisées uniquement pour répondre à votre demande et ne sont ni revendues ni utilisées à d'autres fins. Le message est acheminé par le service d'envoi FormSubmit vers la boîte e-mail de l'association. Pour exercer vos droits d'accès, de rectification ou de suppression, écrivez à l'adresse de contact ci-dessus.</p>
       <p style="margin-top:8px; max-width:70ch;"><strong>Propriété intellectuelle :</strong> la méthode Ayana – Tisseurs de lien est déposée à l'INPI sous le n°5208503. Toute reproduction des contenus et des outils du Kit Pilote sans autorisation est interdite.</p>
     </details>
   </div>
@@ -783,10 +784,10 @@
   if(contactForm){
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      fetch('/', {
+      fetch('https://formsubmit.co/ajax/oumy.fall096@gmail.com', {
         method:'POST',
-        headers:{ 'Content-Type':'application/x-www-form-urlencoded' },
-        body:new URLSearchParams(new FormData(contactForm)).toString()
+        headers:{ 'Accept':'application/json' },
+        body:new FormData(contactForm)
       }).then((r) => {
         if(!r.ok) throw new Error('send failed');
         contactForm.innerHTML = '<h3 style="margin-bottom:10px;">Merci pour votre message</h3><p style="color:var(--ink-soft);">Nous revenons vers vous rapidement.</p>';
